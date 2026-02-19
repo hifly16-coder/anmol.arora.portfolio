@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Anmol Arora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #f7f5f2;
+      --ink: #1a1814;
+      --ink-light: #6b6560;
+      --accent: #c8540a;
+      --accent-pale: #fdf0e8;
+      --line: #e0dbd5;
+      --white: #ffffff;
+      --pad: clamp(24px, 5vw, 60px);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: 'DM Sans', sans-serif; font-weight: 300;
+      line-height: 1.7; overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 20px var(--pad);
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(247,245,242,0.9); backdrop-filter: blur(14px);
+      border-bottom: 1px solid transparent; transition: border-color 0.3s;
+    }
+    nav.scrolled { border-color: var(--line); }
+    .nav-logo { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--ink); text-decoration: none; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      font-family: 'DM Mono', monospace; font-size: 11px;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--ink-light); text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100svh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 48px;
+      padding: clamp(100px, 14vh, 130px) var(--pad) clamp(60px, 8vh, 100px);
+      position: relative; overflow: hidden;
+    }
+    .hero-bg-text {
+      position: absolute; right: -20px; bottom: -40px;
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(100px, 18vw, 260px);
+      color: rgba(200,84,10,0.045); line-height: 1;
+      pointer-events: none; user-select: none; white-space: nowrap;
+    }
+    .hero-left { position: relative; z-index: 1; }
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace; font-size: 11px;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent);
+      margin-bottom: 18px; opacity: 0; animation: fadeUp 0.7s ease forwards 0.1s;
+    }
+    .hero-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(44px, 7vw, 88px); line-height: 1.05;
+      letter-spacing: -0.02em;
+      opacity: 0; animation: fadeUp 0.7s ease forwards 0.25s;
+    }
+    .hero-name em { font-style: italic; color: var(--accent); }
+    .hero-tagline {
+      margin-top: 24px; font-size: clamp(15px, 2vw, 17px);
+      color: var(--ink-light); max-width: 400px; line-height: 1.8;
+      opacity: 0; animation: fadeUp 0.7s ease forwards 0.4s;
+    }
+    .hero-cta {
+      margin-top: 40px; display: flex; gap: 14px; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 0.7s ease forwards 0.55s;
+    }
+    .btn-primary {
+      display: inline-block; padding: 13px 26px;
+      background: var(--ink); color: var(--bg);
+      font-family: 'DM Mono', monospace; font-size: 11px;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      text-decoration: none; border: 1px solid var(--ink);
+      transition: background 0.25s, border-color 0.25s;
+    }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+    .btn-secondary {
+      display: inline-block; padding: 13px 26px;
+      background: transparent; color: var(--ink);
+      font-family: 'DM Mono', monospace; font-size: 11px;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      text-decoration: none; border: 1px solid var(--line);
+      transition: border-color 0.25s, color 0.25s;
+    }
+    .btn-secondary:hover { border-color: var(--ink); }
+
+    .hero-right {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; gap: 16px;
+      opacity: 0; animation: fadeUp 0.7s ease forwards 0.45s;
+    }
+    .stat-card {
+      background: var(--white); border: 1px solid var(--line); padding: 22px 26px;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .stat-card:hover { box-shadow: 0 6px 28px rgba(0,0,0,0.06); transform: translateY(-2px); }
+    .stat-label {
+      font-family: 'DM Mono', monospace; font-size: 10px;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--ink-light); margin-bottom: 7px;
+    }
+    .stat-value { font-family: 'DM Serif Display', serif; font-size: 20px; }
+    .stat-sub { font-size: 13px; color: var(--ink-light); margin-top: 3px; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .tag {
+      font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em;
+      padding: 4px 10px; background: var(--accent-pale); color: var(--accent);
+      border: 1px solid rgba(200,84,10,0.2);
+    }
+
+    /* ── DIVIDER ── */
+    .section-divider { height: 1px; background: var(--line); margin: 0 var(--pad); }
+
+    /* ── SECTION ── */
+    section { padding: clamp(60px, 10vh, 100px) var(--pad); }
+    .section-header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 52px; }
+    .section-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent); letter-spacing: 0.12em; }
+    .section-title { font-family: 'DM Serif Display', serif; font-size: clamp(28px, 4vw, 48px); letter-spacing: -0.02em; line-height: 1.1; }
+    .section-line { flex: 1; height: 1px; background: var(--line); margin-bottom: 4px; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 72px; align-items: start; }
+
+    .about-intro {
+      font-family: 'DM Serif Display', serif; font-size: clamp(19px, 2.5vw, 23px);
+      line-height: 1.5; margin-bottom: 32px;
+    }
+    .about-intro em { font-style: italic; color: var(--accent); }
+
+    .exp-block { border-top: 1px solid var(--line); padding-top: 28px; }
+    .exp-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; flex-wrap: wrap; gap: 6px; }
+    .exp-company { font-family: 'DM Serif Display', serif; font-size: 18px; }
+    .exp-date { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: var(--ink-light); }
+    .exp-role { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+    .exp-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .exp-list li { font-size: 14px; color: var(--ink-light); line-height: 1.75; padding-left: 18px; position: relative; }
+    .exp-list li::before { content: '—'; position: absolute; left: 0; color: var(--accent); }
+
+    /* ── LAB BOXES ── */
+    .lab-box {
+      margin-top: 20px; padding: 20px 22px;
+      background: var(--accent-pale); border: 1px solid rgba(200,84,10,0.18);
+    }
+    .lab-box + .lab-box { margin-top: 14px; }
+    .lab-box-label {
+      font-family: 'DM Mono', monospace; font-size: 10px;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 7px;
+    }
+    .lab-box-text { font-size: 13px; color: var(--ink-light); line-height: 1.7; }
+    .lab-scenarios { margin-top: 12px; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .lab-scenarios li { font-size: 12px; color: var(--ink-light); padding-left: 14px; position: relative; }
+    .lab-scenarios li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 11px; }
+
+    /* ── SKILLS — cohesive card grid ── */
+    .skills-right { display: flex; flex-direction: column; gap: 32px; }
+
+    .skill-group-label {
+      font-family: 'DM Mono', monospace; font-size: 10px;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 14px;
+    }
+
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill-pill {
+      font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 400;
+      padding: 9px 16px;
+      background: var(--bg); border: 1px solid var(--line);
+      color: var(--ink); transition: border-color 0.2s, background 0.2s;
+    }
+    .skill-pill:hover { border-color: var(--accent); background: var(--accent-pale); color: var(--accent); }
+
+    /* Education */
+    .edu-block { border-top: 1px solid var(--line); padding-top: 28px; }
+    .edu-item { margin-bottom: 16px; }
+    .edu-degree { font-size: 14px; font-weight: 400; }
+    .edu-meta { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--ink-light); letter-spacing: 0.07em; margin-top: 2px; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bg); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+    .contact-intro { font-family: 'DM Serif Display', serif; font-size: clamp(24px, 3vw, 38px); line-height: 1.3; margin-bottom: 28px; }
+    .contact-intro em { font-style: italic; color: var(--accent); }
+    .contact-desc { font-size: 15px; color: var(--ink-light); line-height: 1.8; }
+    .contact-links { display: flex; flex-direction: column; }
+    .contact-link-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 0; border-bottom: 1px solid var(--line);
+      text-decoration: none; color: var(--ink); transition: color 0.2s;
+    }
+    .contact-link-row:first-child { border-top: 1px solid var(--line); }
+    .contact-link-row:hover { color: var(--accent); }
+    .contact-link-row:hover .link-arrow { transform: translate(3px, -3px); }
+    .link-wrap { display: flex; flex-direction: column; }
+    .link-type { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 3px; }
+    .contact-link-row:hover .link-type { color: var(--accent); opacity: 0.7; }
+    .link-value { font-size: 14px; }
+    .link-arrow { font-size: 18px; transition: transform 0.2s; color: var(--ink-light); flex-shrink: 0; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 28px var(--pad); border-top: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-copy { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--ink-light); }
+    .footer-back { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); text-decoration: none; transition: color 0.2s; }
+    .footer-back:hover { color: var(--accent); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      #hero { grid-template-columns: 1fr; padding-top: clamp(90px, 16vh, 110px); }
+      .hero-bg-text { display: none; }
+      .hero-right { margin-top: 8px; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+
+      .section-header { flex-wrap: wrap; gap: 10px; }
+      .section-line { display: none; }
+
+      .exp-header { flex-direction: column; gap: 2px; }
+
+      .link-value { font-size: 13px; word-break: break-all; }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links { gap: 18px; }
+      .hero-cta { flex-direction: column; }
+      .btn-primary, .btn-secondary { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="nav">
+    <a href="#hero" class="nav-logo">AA</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg-text">AA</div>
+
+    <div class="hero-left">
+      <p class="hero-eyebrow">IT Support Analyst · Toronto, ON</p>
+      <h1 class="hero-name">Anmol<br><em>Arora</em></h1>
+      <p class="hero-tagline">
+        3+ years supporting enterprise IT at scale — and spending my free time
+        exploring what AI is going to do to all of it.
+      </p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn-primary">Get in touch</a>
+        <a href="#about" class="btn-secondary">My experience</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="stat-card">
+        <div class="stat-label">Most recent role</div>
+        <div class="stat-value">IT Support Analyst</div>
+        <div class="stat-sub">CIBC · Oct 2022 – Oct 2025</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Scale of support</div>
+        <div class="stat-value">~49,000 users</div>
+        <div class="stat-sub">24/7 enterprise service desk in a regulated financial environment</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Currently exploring</div>
+        <div class="tag-list">
+          <span class="tag">AI Tools</span>
+          <span class="tag">Automation</span>
+          <span class="tag">PowerShell</span>
+          <span class="tag">Azure / Cloud</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-header reveal">
+      <span class="section-num">01</span>
+      <h2 class="section-title">About me</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="about-grid">
+
+      <!-- Left col: bio + experience + labs -->
+      <div class="reveal">
+        <p class="about-intro">
+          Enterprise IT by trade, <em>AI tinkerer</em> by curiosity.
+        </p>
+
+        <div class="exp-block">
+          <div class="exp-header">
+            <span class="exp-company">CIBC</span>
+            <span class="exp-date">Oct 2022 – Oct 2025</span>
+          </div>
+          <div class="exp-role">IT Support Analyst · Service Desk</div>
+          <ul class="exp-list">
+            <li>Supported Windows 10/11, macOS, M365, Citrix, and VPN (GlobalProtect) across a ~49,000-user enterprise.</li>
+            <li>Managed device deployment and updates via Intune and SCCM; handled identity and access in Active Directory and Microsoft Entra ID.</li>
+            <li>Triaged 25+ daily incidents in ServiceNow, consistently hitting SLA targets in a 24/7 regulated environment.</li>
+            <li>Partnered with Tier 2/3 teams — reproducing issues, collecting logs, and validating fixes before closure.</li>
+            <li>Built internal knowledge base docs to reduce repeat incidents and ease analyst onboarding.</li>
+          </ul>
+        </div>
+
+        <!-- Lab 1: AD Home Lab -->
+        <div class="lab-box" style="margin-top: 28px;">
+          <div class="lab-box-label">Home Lab · Active Directory & Windows Server</div>
+          <div class="lab-box-text">
+            Deployed a personal Windows Server domain controller with DNS, joined Windows clients to the domain, and simulated real enterprise scenarios to build hands-on depth beyond the day job.
+          </div>
+          <ul class="lab-scenarios">
+            <li>Reproduced GPO conflicts and DNS misconfigurations to practice real-world troubleshooting</li>
+            <li>Managed users, groups, and OUs to mirror enterprise AD structure</li>
+            <li>Simulated login failures and account lockout scenarios with resolution walkthroughs</li>
+          </ul>
+        </div>
+
+        <!-- Lab 2: OpenClaw -->
+        <div class="lab-box">
+          <div class="lab-box-label">Personal Agent · OpenClaw Setup</div>
+          <div class="lab-box-text">
+            Setting up OpenClaw as a self-hosted personal AI agent to automate day-to-day tasks and experiment with agentic workflows hands-on.
+          </div>
+          <ul class="lab-scenarios">
+            <li>Automating daily task summaries and priority sorting from notes</li>
+            <li>Drafting and triaging emails based on context and urgency</li>
+            <li>Running scheduled reminders and follow-ups without manual input</li>
+            <li>Experimenting with tool integrations to connect it to local workflows</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right col: skills + education -->
+      <div class="skills-right reveal">
+
+        <div>
+          <div class="skill-group-label">Endpoints & Systems</div>
+          <div class="skill-pills">
+            <span class="skill-pill">Windows 10/11</span>
+            <span class="skill-pill">macOS</span>
+            <span class="skill-pill">Intune</span>
+            <span class="skill-pill">SCCM</span>
+            <span class="skill-pill">Citrix</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="skill-group-label">Identity & Access</div>
+          <div class="skill-pills">
+            <span class="skill-pill">Active Directory</span>
+            <span class="skill-pill">Microsoft Entra ID</span>
+            <span class="skill-pill">Group Policy</span>
+            <span class="skill-pill">MFA Setup</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="skill-group-label">Networking</div>
+          <div class="skill-pills">
+            <span class="skill-pill">VPN (GlobalProtect)</span>
+            <span class="skill-pill">TCP/IP · DNS · DHCP</span>
+            <span class="skill-pill">LAN Troubleshooting</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="skill-group-label">Tools & Workflow</div>
+          <div class="skill-pills">
+            <span class="skill-pill">ServiceNow</span>
+            <span class="skill-pill">Jira</span>
+            <span class="skill-pill">Remote Support</span>
+            <span class="skill-pill">Log Analysis</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="skill-group-label">Exploring</div>
+          <div class="skill-pills">
+            <span class="skill-pill">AI Agents</span>
+            <span class="skill-pill">Prompt Engineering</span>
+            <span class="skill-pill">OpenClaw</span>
+            <span class="skill-pill">Automation</span>
+          </div>
+        </div>
+
+        <div class="edu-block">
+          <div class="stat-label" style="margin-bottom: 18px;">Education · Northern College</div>
+          <div class="edu-item">
+            <div class="edu-degree">Information Systems Business Analysis</div>
+            <div class="edu-meta">Post-Grad Diploma · Sep 2020 – Apr 2021</div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-degree">International Business Management</div>
+            <div class="edu-meta">Post-Grad Diploma · May 2021 – Jan 2022</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-header reveal">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Say hello</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="reveal">
+        <p class="contact-intro">Let's talk IT, <em>AI</em>, or what's next.</p>
+        <p class="contact-desc">
+          Open to new opportunities, collaborations, or just a good conversation
+          about where enterprise IT and AI are headed.
+        </p>
+      </div>
+
+      <div class="contact-links reveal">
+        <a href="mailto:Anmol16069@gmail.com" class="contact-link-row">
+          <div class="link-wrap">
+            <span class="link-type">Email</span>
+            <span class="link-value">Anmol16069@gmail.com</span>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+        <a href="tel:4379872616" class="contact-link-row">
+          <div class="link-wrap">
+            <span class="link-type">Phone</span>
+            <span class="link-value">437-987-2616</span>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+        <a href="https://www.linkedin.com/in/anmol-arora-6451491b7/" target="_blank" rel="noopener" class="contact-link-row">
+          <div class="link-wrap">
+            <span class="link-type">LinkedIn</span>
+            <span class="link-value">Anmol Arora</span>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-copy">© 2026 Anmol Arora</span>
+    <a href="#hero" class="footer-back">↑ Back to top</a>
+  </footer>
+
+  <script>
+    // Nav scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 90);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
